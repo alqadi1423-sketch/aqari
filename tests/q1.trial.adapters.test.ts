@@ -171,7 +171,9 @@ describe('الهجرات على محرّك الكائن', () => {
     const src = fs.readFileSync(path.join(__dirname, '..', 'src', 'db', 'migrations.ts'), 'utf8');
     expect(scanSql(src).map((f) => f.detail)).toContain('user_version');
     const wdir = path.join(__dirname, '..', 'server', 'worker');
-    const worker = fs.readdirSync(wdir).filter((f) => f.endsWith('.ts')).map((f) => fs.readFileSync(path.join(wdir, f), 'utf8')).join('\n');
+    // probes.ts يجرّب الممنوع عمداً داخل tryRolledBack ليسجّل رفضه (فحص التجربة)، فيُستثنى · وما سواه لا يناديه
+    const worker = fs.readdirSync(wdir).filter((f) => f.endsWith('.ts') && f !== 'probes.ts').map((f) => fs.readFileSync(path.join(wdir, f), 'utf8')).join('\n');
+    expect(fs.readFileSync(path.join(wdir, 'probes.ts'), 'utf8')).toMatch(/tryRolledBack\(store, f\)/);
     expect(worker).not.toMatch(/\bmigrate\(/);
     expect(worker).not.toMatch(/integrity_check'?\)/);
   });
