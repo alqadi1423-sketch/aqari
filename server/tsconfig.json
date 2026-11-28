@@ -10,5 +10,5 @@
     "skipLibCheck": true,
     "isolatedModules": true
   },
-  "include": ["auth/**/*.ts", "chat/**/*.ts"]
+  "include": ["auth/**/*.ts", "chat/**/*.ts", "worker/**/*.ts"]
 }

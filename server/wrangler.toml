@@ -1,0 +1,25 @@
+# عامل تجربة ق١ (F الاستقلال عن قوقل §٨) · ببياناتٍ مصطنعة وحدها · يُنشر من سير العمل server-trial.yml بأسرار المستودع
+# (CLOUDFLARE_API_TOKEN وCLOUDFLARE_ACCOUNT_ID) ولا يُكتب هنا معرّف حسابٍ ولا سرّ.
+# workers.dev وحده: لا مسارات ولا نطاقٌ خاص · ولا R2 ولا KV · Durable Objects بقاعدة SQLite (المتاح وحده في Workers المجاني).
+name = "aqari-trial"
+main = "worker/index.ts"
+# مثبّت: لا يتغيّر سلوك المحرّك بتغيّر اليوم · ولا يتجاوز تاريخ workerd في wrangler المثبّت في سير العمل (4.161.0 · 1.20261110)
+compatibility_date = "2026-11-01"
+workers_dev = true
+preview_urls = false
+
+[vars]
+# نقاط /trial/… تعمل في هذا الوضع وحده (server/worker/org.ts)
+MODE = "trial"
+
+[[durable_objects.bindings]]
+name = "ORG"
+class_name = "OrgObject"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["OrgObject"]
+
+# سجلّ الطلبات في لوحة Cloudflare (مجانيٌّ بحصته) · منه يُقرأ وقت المعالجة الفعلي (cpuTime) للشرط ٩ · ولا يُكتب فيه سرٌّ ولا بيانات
+[observability]
+enabled = true

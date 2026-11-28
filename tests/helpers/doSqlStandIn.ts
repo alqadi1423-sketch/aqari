@@ -9,7 +9,8 @@
  */
 import { DatabaseSync } from 'node:sqlite';
 import { scanSql } from '../../server/worker/schemaBuild';
-import type { DurableObjectStorage, SqlCursor } from '../../server/worker/cf';
+import type { DurableObjectNamespace, DurableObjectState, DurableObjectStorage, Env, SqlCursor } from '../../server/worker/cf';
+import { OrgObject } from '../../server/worker/index';
 
 const codeOnly = (sql: string) => sql.replace(/--[^\n]*|\/\*[^]*?\*\/|'(?:[^']|'')*'|"(?:[^"]|"")*"/g, "''");
 /** أكثر من عبارة؟ (الفاصلة المنقوطة خارج النصوص قبل آخر النص) · نص المحفّز بـBEGIN…END يُعدّ «أكثر» فيُنفَّذ بـexec، ولا صفوف له */
@@ -70,6 +71,29 @@ export function standInStorage(path = ':memory:'): DurableObjectStorage & { raw:
       raw.close();
       raw = new DatabaseSync(path);
       raw.exec('PRAGMA foreign_keys = ON');
+    },
+  };
+}
+
+/** كائنات المنشآت في الذاكرة بأسمائها، كـenv.ORG في العامل · لاختبار العامل كاملاً (index.ts) بلا Cloudflare */
+export function standInNamespace(env: () => Env): DurableObjectNamespace & { objects: Map<string, OrgObject> } {
+  const objects = new Map<string, OrgObject>();
+  return {
+    objects,
+    idFromName: (name: string) => ({ toString: () => name }),
+    get(id) {
+      const name = id.toString();
+      return {
+        fetch: async (input: Request | string, init?: RequestInit) => {
+          let o = objects.get(name);
+          if (!o) {
+            const ctx: DurableObjectState = { storage: standInStorage(), blockConcurrencyWhile: (f) => f() };
+            o = new OrgObject(ctx, env());
+            objects.set(name, o);
+          }
+          return o.fetch(typeof input === 'string' ? new Request(input, init) : input);
+        },
+      };
     },
   };
 }

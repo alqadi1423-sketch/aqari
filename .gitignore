@@ -58,3 +58,7 @@ replay_pid*.log
 
 # نسخ العمل المؤقتة لأدوات الوكيل (سير العمل) · لا تُرفع
 .claude/worktrees/
+
+# مخرجات wrangler المحلية (dev وdry-run) وأسرار التطوير المحلي للعامل · لا تُرفع (server/ · تجربة ق١)
+.wrangler/
+.dev.vars*
