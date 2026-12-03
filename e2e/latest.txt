@@ -1,27 +1,27 @@
-commit ae9fe156eae30e830881e22481686a599b98e804
-run https://github.com/alqadi1423-sketch/aqari/actions/runs/47221420850
+commit 76642637da7afe0b5d8689e25dba3724984883d1
+run https://github.com/alqadi1423-sketch/aqari/actions/runs/47221728129
 success true
 flows 22 · failed 0
 no-google pass · mode enforce
-00-smoke pass 22s
-01-property pass 33s
-02-arabic-input pass 155s (retried: app failed to attach)
-03-offline pass 33s
-04a-persist pass 35s
-04b-memory pass 3s
-04c-alive pass 13s
+00-smoke pass 24s
+01-property pass 38s
+02-arabic-input pass 27s
+03-offline pass 38s
+04a-persist pass 37s
+04b-memory pass 4s
+04c-alive pass 14s
 04d-kill pass 2s
-04e-restore pass 13s
-05a-secure pass 29s
+04e-restore pass 14s
+05a-secure pass 32s
 05b-secure pass 0s
 06a-permissions pass 0s
-06b-permissions pass 27s
+06b-permissions pass 28s
 07-widget pass 0s
-08-coldstart pass 9s
-09-contract-payment pass 110s
-10a-recovery-key pass 78s
-10b-wipe-restore pass 91s
+08-coldstart pass 10s
+09-contract-payment pass 118s
+10a-recovery-key pass 84s
+10b-wipe-restore pass 100s
 11a-qr-image pass 6s
-11b-qr-purchase pass 79s
+11b-qr-purchase pass 82s
 12a-statement-file pass 4s
-12b-bank-statement pass 61s
+12b-bank-statement pass 63s

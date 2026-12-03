@@ -1,0 +1,6 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<testsuites>
+  <testsuite name="Test Suite" device="test" tests="1" failures="0" time="20.673" timestamp="2026-12-04T02:07:48">
+    <testcase id="06b-permissions" name="06b-permissions" classname="06b-permissions" file="e2e/maestro/06b-permissions.yaml" time="20.663" timestamp="2026-12-04T02:07:48" status="SUCCESS"/>
+  </testsuite>
+</testsuites>
