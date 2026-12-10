@@ -1,0 +1,9 @@
+commit 0e4d15fa13841ff4908296daca51fd74a18776d5
+run https://github.com/alqadi1423-sketch/aqari/actions/runs/48645272648
+os Linux · node v24.22.3 · TZ Asia/Riyadh
+success false
+suites 739 passed / 742 total
+tests 3464 passed · 19 failed · 0 skipped / 3483 total
+failed-suite tests/d3.rederivePurchase.test.ts
+failed-suite tests/review8.filedPaths.test.ts
+failed-suite tests/review13.A2_6.expenseSplit.test.ts
