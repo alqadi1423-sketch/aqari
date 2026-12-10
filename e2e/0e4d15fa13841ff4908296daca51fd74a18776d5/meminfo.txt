@@ -1,0 +1,57 @@
+Applications Memory Usage (in Kilobytes):
+Uptime: 788954 Realtime: 788954
+
+** MEMINFO in pid 9052 [com.aqari.app] **
+                   Pss  Private  Private     Swap      Rss     Heap     Heap     Heap
+                 Total    Dirty    Clean    Dirty    Total     Size    Alloc     Free
+                ------   ------   ------   ------   ------   ------   ------   ------
+  Native Heap    64385    64292        0        0    67464    77240    67373     5214
+  Dalvik Heap    13606    13364        0        0    20980    22279    11140    11139
+ Dalvik Other     4413     3976        0        0     5524                           
+        Stack      912      912        0        0      916                           
+       Ashmem       21        0        0        0      576                           
+    Other dev       22        0       20        0      264                           
+     .so mmap     2653      276      132        0    41792                           
+    .jar mmap     2318        0        4        0    33892                           
+    .apk mmap    25478      628    24016        0    28756                           
+    .ttf mmap      724        0      684        0     1004                           
+    .dex mmap    18210        4    18188        0    18908                           
+    .oat mmap      864        0        0        0    14604                           
+    .art mmap     1601      724        0        0    27072                           
+   Other mmap      203       28       12        0     2284                           
+      Unknown    19413    19404        0        0    19964                           
+        TOTAL   154823   103608    43056        0   284000    99519    78513    16353
+ 
+ App Summary
+                       Pss(KB)                        Rss(KB)
+                        ------                         ------
+           Java Heap:    14088                          48052
+         Native Heap:    64292                          67464
+                Code:    43948                         139820
+               Stack:      912                            916
+            Graphics:        0                              0
+       Private Other:    23424
+              System:     8159
+             Unknown:                                   27748
+ 
+           TOTAL PSS:   154823            TOTAL RSS:   284000      TOTAL SWAP (KB):        0
+ 
+ Objects
+               Views:      595         ViewRootImpl:        1
+         AppContexts:        5           Activities:        1
+              Assets:        7        AssetManagers:        0
+       Local Binders:       37        Proxy Binders:       45
+       Parcel memory:       16         Parcel count:       48
+    Death Recipients:        0             WebViews:        0
+ 
+ SQL
+         MEMORY_USED:      101
+  PAGECACHE_OVERFLOW:       42          MALLOC_SIZE:       46
+ 
+ DATABASES
+      pgsz     dbsz   Lookaside(b) cache hits cache misses cache size  Dbname
+PER CONNECTION STATS
+         4       32             69    11    47     8  /data/user/0/com.aqari.app/databases/exoplayer_internal.db
+POOL STATS
+     cache hits  cache misses    cache size  Dbname
+             11            48            59  /data/user/0/com.aqari.app/databases/exoplayer_internal.db

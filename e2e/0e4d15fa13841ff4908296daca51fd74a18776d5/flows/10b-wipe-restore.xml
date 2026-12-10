@@ -1,0 +1,6 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<testsuites>
+  <testsuite name="Test Suite" device="test" tests="1" failures="0" time="92.771" timestamp="2026-12-11T00:18:30">
+    <testcase id="10b-wipe-restore" name="10b-wipe-restore" classname="10b-wipe-restore" file="e2e/maestro/10b-wipe-restore.yaml" time="92.752" timestamp="2026-12-11T00:18:30" status="SUCCESS"/>
+  </testsuite>
+</testsuites>
